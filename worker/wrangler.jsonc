@@ -1,8 +1,8 @@
 // The service behind dawwarapp.com's referral links: it reserves names (one name, one person), counts the visits that
 // come by each link, and shows the owner the numbers at https://api.dawwarapp.com/stats.
 // Deploy from this folder: npx wrangler login (once), then npx wrangler deploy, then npx wrangler secret put STATS_KEY
-// (once). The first deploy creates the D1 database "dawwar-names" and writes its id below; the tables are made on
-// first use.
+// (once). The first deploy created the D1 database "dawwar-names", and each deploy after it keeps that database (it is
+// bound to the Worker already); the tables are made on first use.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "dawwar-names",

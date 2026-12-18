@@ -56,8 +56,8 @@ npx wrangler secret put STATS_KEY
 ```
 
 The last command asks for the key that opens https://api.dawwarapp.com/stats: make it long (a phrase of five or
-six words); run it again to change the key. The first deploy creates the `dawwar-names` database, writes its id into
-`wrangler.jsonc` (commit that change) and adds the `api.dawwarapp.com` DNS record; the tables are made on first use.
+six words); run it again to change the key. The first deploy created the `dawwar-names` database and the
+`api.dawwarapp.com` address; each deploy after it keeps that database, and the tables are made on first use.
 Check: https://api.dawwarapp.com/names/test answers `{"code":"test","free":false}`.
 
 The names alone: `npm run names`, or Cloudflare dashboard → Storage & databases → D1 → dawwar-names → Console:

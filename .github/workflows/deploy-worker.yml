@@ -83,13 +83,9 @@ jobs:
         if: steps.token.outputs.ok == 'true'
         run: npx wrangler deploy
 
-      - name: Database id (to write into wrangler.jsonc)
-        if: steps.token.outputs.ok == 'true'
-        run: git diff --unified=0 -- wrangler.jsonc || true
-
       - name: Stats key
         if: steps.token.outputs.ok == 'true'
         env:
           STATS_KEY: ${{ secrets.STATS_KEY }}
         run: |
-          if [ -n "$STATS_KEY" ]; then printf '%s' "$STATS_KEY" | npx wrangler secret put STATS_KEY; else echo "No STATS_KEY secret: /stats stays closed."; fi
+          if [ -n "$STATS_KEY" ]; then printf '%s' "$STATS_KEY" | npx wrangler secret put STATS_KEY; else echo "::warning::No STATS_KEY secret, so the numbers page (/stats) stays closed. Add it, then run this again."; fi
