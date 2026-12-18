@@ -1,0 +1,31 @@
+/* The strip above the home page's top bar that leads to /share/ (a referral link in your own name).
+   Builds on site.css (colours, fonts, .flip-rtl). Lives only in this repository, like share.css. */
+
+.promo {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 10px max(16px, calc((100% - 1280px) / 2));
+  background:
+    linear-gradient(90deg, rgba(79, 140, 255, .16), rgba(43, 182, 115, .16) 50%, rgba(245, 165, 36, .16)),
+    var(--bg);
+  border-bottom: 1px solid var(--line);
+  color: var(--text); text-decoration: none;
+  font-size: 14.5px; line-height: 1.5; text-align: center;
+}
+.promo__dot { position: relative; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--green); }
+.promo__dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--green); animation: ping 2.4s var(--ease) infinite; }
+.promo__short { display: none; }
+.promo__go { display: inline-flex; align-items: center; gap: 6px; flex: none; color: var(--sky); font-weight: 600; }
+.promo__go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: translate .25s var(--ease); }
+.promo:hover .promo__go { text-decoration: underline; text-underline-offset: 3px; }
+.promo:hover .promo__go svg { translate: calc(3px * var(--flow, 1)) 0; }
+.promo:focus-visible { outline: 2px solid var(--sky); outline-offset: -2px; }
+
+@media (max-width: 620px) {
+  .promo { font-size: 14px; padding-block: 9px; }
+  .promo__long { display: none; }
+  .promo__short { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .promo__dot::after { animation: none; }
+  .promo__go svg { transition: none; }
+}

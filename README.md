@@ -66,12 +66,17 @@ To try it all locally: `npx wrangler dev --var "ALLOWED_ORIGINS:http://127.0.0.1
 and serve the site on port 8765.
 
 Not made by the build: `404.html` (GitHub Pages shows it for any address without a page; English under `/en/`, else
-as the language script decides), `assets/ref.js`, `assets/share.js`, `assets/share.css`, `share/index.html`,
-`en/share/index.html` and `worker/` live only in this repository. `index.html` and `en/index.html` carry two changes
-that must also go into the build source (`docs/site/_src/`), or the next copy from the build drops them:
+as the language script decides), `assets/ref.js`, `assets/share.js`, `assets/share.css`, `assets/promo.css`,
+`share/index.html`, `en/share/index.html` and `worker/` live only in this repository. `index.html` and `en/index.html`
+carry three changes that must also go into the build source (`docs/site/_src/`), or the next copy from the build drops
+them:
 
 1. In the language script in `<head>`, the rest of the address goes along when the page switches language:
    `p=new URLSearchParams(location.search),q=p.get("lang")`, then
    `p.delete("lang");p=p.toString();history.replaceState(null,"",location.pathname+(p?"?"+p:"")+location.hash)`, and
    `location.replace("en/"+location.search+location.hash)` (`"../"` on the English page).
-2. Before the `site.css` link: `<script src="/assets/ref.js?v=1" defer></script>`.
+2. Before the `site.css` link: `<script src="/assets/ref.js?v=1" defer></script>`; after it,
+   `<link rel="stylesheet" href="assets/promo.css?v=1">` (`../assets/` on the English page).
+3. Right after the skip link, the strip that leads to the share page: `<a class="promo" href="/share/">…</a>`
+   (`/en/share/` on the English page). Copy it whole from the page: a dot, a long text, a short text for phones, and
+   "احصل على رابطك" / "Get your link" with an arrow.
