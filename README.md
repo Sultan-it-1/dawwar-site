@@ -21,8 +21,15 @@ that person: nobody else can reserve it.
   then pressed a Store link, "store". Only the name and the kind go out: nothing about the visitor, no cookie, no
   identifier. Robots and link previews aren't counted, and only reserved names are stored. If the service is down,
   the page works as before.
-- Visitors per link: https://api.dawwarapp.com/stats (asks for the stats key once on each device). For each name:
-  visitors, visitors in the last 7 days, visitors who pressed download, the last day with a visit.
+- Each person sees their own numbers on the share page, under their link: visitors, visitors in the last 7 days,
+  visitors who pressed download. With the name comes a key that only they get (the service keeps its SHA-256 digest);
+  their browser keeps it, and a private link, `/share/#k=KEY`, opens the numbers on any other device. The key is in the
+  part of the address after `#`, so it never reaches GitHub Pages, and the page takes it out of the address once read.
+  A browser that reserved several names lists them, to switch between them.
+- Visitors per link, for every name: https://api.dawwarapp.com/stats (asks for the stats key once on each device). For
+  each name: visitors, visitors in the last 7 days, visitors who pressed download, the last day with a visit, and a
+  button that makes a numbers link for that name to send to its owner: for names reserved before keys existed, or when
+  someone lost their link. A new link stops the old one.
 - Installs per link: Partner Center → Apps and games → Dawwar → Analytics → Acquisitions → **App page views and
   conversions by campaign ID**. Each `ref-CODE` line shows how many people opened the Store page from that person's
   link and how many got the app. Microsoft counts an install when it happens within 24 hours of the Store-page click
@@ -32,10 +39,12 @@ that person: nobody else can reserve it.
 ### The name service (`worker/`)
 
 A Cloudflare Worker at `https://api.dawwarapp.com` with a D1 database, both on the free plan. It stores each name with
-the time it was reserved, and a number per name, day and kind (visit, store); nothing about people. `/share/` asks it
+the time it was reserved, the digest of its key, and a number per name, day and kind (visit, store); nothing about
+people. `POST /mine {key}` answers with that name's numbers; `POST /stats/key {code}` (with the stats key) gives a name
+a new key. `/share/` asks it
 whether a name is free (`GET /names/CODE`) and reserves it (`POST /names`); a name is taken by one atomic insert, so two
 people can't get the same one. A few names (dawwar, mihwar, admin, support, official, microsoft…) are kept back.
-Per address and minute it takes at most 3 reservations, 30 counts and 10 looks at the numbers. The counts are honest
+Per address and minute it takes at most 3 reservations, 30 counts, 10 looks at all the numbers and 20 at one's own. The counts are honest
 for ordinary visitors, but someone set on it could still raise a name's visits from many addresses: for rewards, go by
 the installs in Partner Center. Jekyll leaves the folder out of the site (`_config.yml`).
 

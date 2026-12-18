@@ -54,3 +54,30 @@
   .refer__card { padding: 28px 20px 22px; border-radius: 22px; }
   .refer__link { flex-direction: column; align-items: stretch; }
 }
+
+/* Your link's numbers, under the link: they come with the key that only the name's owner gets. */
+.refer__stats { margin-block-start: 14px; padding-block-start: 14px; border-top: 1px solid var(--line); }
+.refer__stats[hidden], .refer__nokey[hidden], .refer__mine[hidden] { display: none; }
+.refer__stats-head { margin: 0 0 10px; font-weight: 600; }
+.refer__nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.refer__nums div { padding: 12px 12px 10px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.refer__nums b { display: block; font: 800 26px/1.2 var(--display); font-variant-numeric: tabular-nums; color: var(--text); }
+.refer__nums span { display: block; margin-block-start: 2px; color: var(--dim); font-size: 13px; line-height: 1.45; }
+.refer__key { margin-block-start: 12px; }
+.refer__key summary { cursor: pointer; color: var(--dim); font-size: 14px; }
+.refer__key summary:hover { color: var(--text); }
+.refer__key .refer__link { margin-block-start: 10px; }
+.refer__key .refer__link code { font-size: 13.5px; }
+.refer__key p { margin: 8px 0 0; color: var(--faint); font-size: 13.5px; }
+.refer__nokey { margin: 14px 0 0; padding-block-start: 14px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
+.refer__nokey a { color: var(--sky); }
+.refer__mine { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 16px 0 0; color: var(--dim); font-size: 14px; }
+.refer__chip { padding: 4px 10px; border: 0; border-radius: 99px; background: var(--surface-hi); color: var(--sky); font: 500 13.5px/1.4 var(--mono); cursor: pointer; box-shadow: inset 0 0 0 1px var(--line-2); }
+.refer__chip:hover { box-shadow: inset 0 0 0 1px var(--sky); }
+
+@media (max-width: 620px) {
+  .refer__nums { gap: 6px; }
+  .refer__nums div { padding: 10px 8px 8px; }
+  .refer__nums b { font-size: 22px; }
+  .refer__nums span { font-size: 12px; }
+}

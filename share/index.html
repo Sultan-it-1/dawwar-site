@@ -22,9 +22,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <script src="/assets/ref.js?v=1" defer></script>
-<script src="/assets/share.js?v=2" defer></script>
+<script src="/assets/share.js?v=3" defer></script>
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/share.css?v=2">
+<link rel="stylesheet" href="/assets/share.css?v=3">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 100 100"><path fill="#4f8cff" d="M26.63 6.93A49 49 0 0 1 73.37 6.93L61.36 27.73A25 25 0 0 0 38.64 27.73Z"/><path fill="#2bb673" d="M75.62 8.23A49 49 0 0 1 98.98 48.70L74.97 48.70A25 25 0 0 0 63.61 29.03Z"/><path fill="#f5a524" d="M98.98 51.30A49 49 0 0 1 75.62 91.77L63.61 70.97A25 25 0 0 0 74.97 51.30Z"/><path fill="#4f8cff" d="M73.37 93.07A49 49 0 0 1 26.63 93.07L38.64 72.27A25 25 0 0 0 61.36 72.27Z"/><path fill="#2bb673" d="M24.38 91.77A49 49 0 0 1 1.02 51.30L25.03 51.30A25 25 0 0 0 36.39 70.97Z"/><path fill="#f5a524" d="M1.02 48.70A49 49 0 0 1 24.38 8.23L36.39 29.03A25 25 0 0 0 25.03 48.70Z"/><circle cx="50" cy="50" r="22.6" fill="#1a1b20"/>
@@ -60,7 +60,22 @@
         <a class="btn btn--ghost btn--sm" id="tg" href="#" target="_blank" rel="noopener">تيليجرام</a>
         <button class="btn btn--ghost btn--sm" id="native" type="button" hidden>مشاركة…</button>
       </div>
+      <div class="refer__stats" id="stats" hidden>
+        <p class="refer__stats-head">أرقام رابطك</p>
+        <div class="refer__nums">
+          <div><b id="n-visits">–</b><span>دخلوا الموقع من رابطك</span></div>
+          <div><b id="n-week">–</b><span>في آخر 7 أيام</span></div>
+          <div><b id="n-store">–</b><span>ضغطوا زر التحميل</span></div>
+        </div>
+        <details class="refer__key">
+          <summary>رابط أرقامك الخاص، لتفتحها من أي جهاز</summary>
+          <div class="refer__link"><code id="keylink" dir="ltr" lang="en"></code><button class="btn btn--ghost btn--sm" id="keycopy" type="button">انسخ</button></div>
+          <p>احفظه عندك ولا تنشره. من يفتحه يرى أرقام اسمك فقط، ولا يقدر يغيّر شيئًا.</p>
+        </details>
+      </div>
+      <p class="refer__nokey" id="nokey" hidden>حجزت هذا الاسم قبل أن نضيف الأرقام. راسلنا على <a href="mailto:support@dawwarapp.com" dir="ltr" lang="en">support@dawwarapp.com</a> واذكر اسمك، ونرسل لك رابط أرقامك.</p>
     </div>
+    <p class="refer__mine" id="mynames" hidden></p>
     <p class="refer__note">الاسم يُحجز لك وحدك. نحفظ معه وقت حجزه وعدد من دخلوا الموقع من رابطك، ولا شيء عنك أو عنهم. لا تكتب رقم جوالك أو بريدك، لأن الاسم يظهر في الرابط.</p>
   </section>
 </main>
@@ -77,6 +92,6 @@
   </nav>
 </footer>
 
-<script type="application/json" id="share-data">{"base": "https://dawwarapp.com/", "api": "https://api.dawwarapp.com", "title": "دوّار", "msg": "جرّب دوّار: حوّل أي ملف على ويندوز وأنت تسحبه. مجاني، ويعمل على جهازك دون إنترنت.", "rules": "حروف إنجليزية (a–z) وأرقام وشرطة (-)، من حرفين إلى 40.", "needLatin": "اكتب الاسم بالحروف الإنجليزية، مثل ahmed أو sara.", "tooShort": "الاسم قصير: حرفان على الأقل.", "checking": "نتحقق من الاسم…", "asCode": "(في الرابط: {0})", "free": "✓ الاسم متاح. احجزه ليصير لك وحدك.", "taken": "هذا الاسم محجوز لشخص آخر، جرّب غيره. وإذا كنت حجزته أنت من جهاز آخر، فرابطك ما زال يعمل كما هو.", "offline": "تعذّر الاتصال الآن. حاول مرة أخرى بعد قليل.", "slow": "محاولات كثيرة. انتظر دقيقة ثم حاول.", "claim": "احجز الاسم", "claiming": "جارٍ الحجز…", "reserved": "تم! الاسم محجوز لك. هذا رابطك، انسخه وانشره.", "yours": "هذا اسمك المحجوز، وهذا رابطك.", "copy": "انسخ الرابط", "copied": "تم النسخ ✓"}</script>
+<script type="application/json" id="share-data">{"base": "https://dawwarapp.com/", "api": "https://api.dawwarapp.com", "title": "دوّار", "msg": "جرّب دوّار: حوّل أي ملف على ويندوز وأنت تسحبه. مجاني، ويعمل على جهازك دون إنترنت.", "rules": "حروف إنجليزية (a–z) وأرقام وشرطة (-)، من حرفين إلى 40.", "needLatin": "اكتب الاسم بالحروف الإنجليزية، مثل ahmed أو sara.", "tooShort": "الاسم قصير: حرفان على الأقل.", "checking": "نتحقق من الاسم…", "asCode": "(في الرابط: {0})", "free": "✓ الاسم متاح. احجزه ليصير لك وحدك.", "taken": "هذا الاسم محجوز لشخص آخر، جرّب غيره. وإذا كنت حجزته أنت من جهاز آخر، فرابطك ما زال يعمل كما هو.", "offline": "تعذّر الاتصال الآن. حاول مرة أخرى بعد قليل.", "slow": "محاولات كثيرة. انتظر دقيقة ثم حاول.", "claim": "احجز الاسم", "claiming": "جارٍ الحجز…", "reserved": "تم! الاسم محجوز لك. هذا رابطك، انسخه وانشره.", "yours": "هذا اسمك المحجوز، وهذا رابطك.", "copy": "انسخ الرابط", "copied": "تم النسخ ✓", "share": "https://dawwarapp.com/share/", "myNames": "أسماؤك على هذا الجهاز:", "opening": "نفتح أرقامك…", "badKey": "رابط الأرقام هذا لم يعد يعمل. إذا ضاع رابطك، راسلنا على support@dawwarapp.com.", "copyKey": "انسخ"}</script>
 </body>
 </html>
