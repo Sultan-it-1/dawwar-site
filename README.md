@@ -39,7 +39,13 @@ Per address and minute it takes at most 3 reservations, 30 counts and 10 looks a
 for ordinary visitors, but someone set on it could still raise a name's visits from many addresses: for rewards, go by
 the installs in Partner Center. Jekyll leaves the folder out of the site (`_config.yml`).
 
-Deploy, from a PC with Node.js, signed in to the Cloudflare account that holds dawwarapp.com:
+Deploy from GitHub (works from a phone): put two repository secrets in Settings → Secrets and variables → Actions:
+`CLOUDFLARE_API_TOKEN` (Cloudflare → My Profile → API Tokens → Create Token → "Edit Cloudflare Workers" template, plus
+Account · D1 · Edit and Zone · Zone · Read, for your account and the dawwarapp.com zone) and `STATS_KEY` (the key that
+opens /stats; make it long). `.github/workflows/deploy-worker.yml` then deploys whenever `worker/` changes, or from
+Actions → Deploy name service → Run workflow.
+
+Or deploy from a PC with Node.js, signed in to the Cloudflare account that holds dawwarapp.com:
 
 ```
 cd worker
