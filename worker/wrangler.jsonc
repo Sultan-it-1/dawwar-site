@@ -12,11 +12,13 @@
   "routes": [{ "pattern": "api.dawwarapp.com", "custom_domain": true }],
   "d1_databases": [{ "binding": "DB", "database_name": "dawwar-names" }],
   // Per address and minute (per Cloudflare location): 3 reservations, against grabbing names in bulk; 30 counts,
-  // against inflating someone's numbers; 10 looks at the owner's numbers, against guessing the key.
+  // against inflating someone's numbers; 10 looks at the owner's numbers, against guessing the key; 20 looks at
+  // one's own numbers.
   "ratelimits": [
     { "name": "CLAIMS", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } },
     { "name": "HITS", "namespace_id": "1002", "simple": { "limit": 30, "period": 60 } },
-    { "name": "STATS", "namespace_id": "1003", "simple": { "limit": 10, "period": 60 } }
+    { "name": "STATS", "namespace_id": "1003", "simple": { "limit": 10, "period": 60 } },
+    { "name": "MINE", "namespace_id": "1004", "simple": { "limit": 20, "period": 60 } }
   ],
   // Only these pages may reserve names and send counts. Comma-separated.
   "vars": { "ALLOWED_ORIGINS": "https://dawwarapp.com" },
