@@ -1,6 +1,8 @@
-// The service behind dawwarapp.com/share/: it reserves referral names so that each name belongs to one person.
-// Deploy from this folder: npx wrangler login (once), then npx wrangler deploy. The first deploy creates the D1
-// database "dawwar-names" and writes its id below; the table is made on first use.
+// The service behind dawwarapp.com's referral links: it reserves names (one name, one person), counts the visits that
+// come by each link, and shows the owner the numbers at https://api.dawwarapp.com/stats.
+// Deploy from this folder: npx wrangler login (once), then npx wrangler deploy, then npx wrangler secret put STATS_KEY
+// (once). The first deploy creates the D1 database "dawwar-names" and writes its id below; the tables are made on
+// first use.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "dawwar-names",
@@ -9,9 +11,14 @@
   "workers_dev": false,
   "routes": [{ "pattern": "api.dawwarapp.com", "custom_domain": true }],
   "d1_databases": [{ "binding": "DB", "database_name": "dawwar-names" }],
-  // At most 3 reservations a minute from one address (per Cloudflare location), against people grabbing names in bulk.
-  "ratelimits": [{ "name": "CLAIMS", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } }],
-  // Only these pages may reserve names. Comma-separated.
+  // Per address and minute (per Cloudflare location): 3 reservations, against grabbing names in bulk; 30 counts,
+  // against inflating someone's numbers; 10 looks at the owner's numbers, against guessing the key.
+  "ratelimits": [
+    { "name": "CLAIMS", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } },
+    { "name": "HITS", "namespace_id": "1002", "simple": { "limit": 30, "period": 60 } },
+    { "name": "STATS", "namespace_id": "1003", "simple": { "limit": 10, "period": 60 } }
+  ],
+  // Only these pages may reserve names and send counts. Comma-separated.
   "vars": { "ALLOWED_ORIGINS": "https://dawwarapp.com" },
   "observability": { "enabled": true }
 }

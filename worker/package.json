@@ -1,7 +1,7 @@
 {
   "name": "dawwar-names",
   "private": true,
-  "description": "Reserves referral names for dawwarapp.com/share/ so that each name belongs to one person.",
+  "description": "Referral names for dawwarapp.com: reserves them, counts the visits by each link, shows the numbers.",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
