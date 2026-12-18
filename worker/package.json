@@ -1,0 +1,13 @@
+{
+  "name": "dawwar-names",
+  "private": true,
+  "description": "Reserves referral names for dawwarapp.com/share/ so that each name belongs to one person.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "names": "wrangler d1 execute dawwar-names --remote --command \"SELECT code, created_at FROM names ORDER BY created_at\""
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

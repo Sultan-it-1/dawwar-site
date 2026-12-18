@@ -1,0 +1,17 @@
+// The service behind dawwarapp.com/share/: it reserves referral names so that each name belongs to one person.
+// Deploy from this folder: npx wrangler login (once), then npx wrangler deploy. The first deploy creates the D1
+// database "dawwar-names" and writes its id below; the table is made on first use.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dawwar-names",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "api.dawwarapp.com", "custom_domain": true }],
+  "d1_databases": [{ "binding": "DB", "database_name": "dawwar-names" }],
+  // At most 3 reservations a minute from one address (per Cloudflare location), against people grabbing names in bulk.
+  "ratelimits": [{ "name": "CLAIMS", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } }],
+  // Only these pages may reserve names. Comma-separated.
+  "vars": { "ALLOWED_ORIGINS": "https://dawwarapp.com" },
+  "observability": { "enabled": true }
+}

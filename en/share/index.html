@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.classList.add("js");</script>
 <title>Your link to share Dawwar · Dawwar</title>
-<meta name="description" content="Type your name and get your own link to share Dawwar, the file converter for Windows. Everyone who gets Dawwar from your link is counted as coming from you.">
+<meta name="description" content="Reserve your name and get your own link to share Dawwar, the file converter for Windows. Everyone who gets Dawwar from your link is counted as coming from you.">
 <meta name="robots" content="noindex">
 <link rel="alternate" hreflang="ar" href="https://dawwarapp.com/share/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Your link to share Dawwar · Dawwar">
-<meta property="og:description" content="Type your name and get your own link to share Dawwar, the file converter for Windows. Everyone who gets Dawwar from your link is counted as coming from you.">
+<meta property="og:description" content="Reserve your name and get your own link to share Dawwar, the file converter for Windows. Everyone who gets Dawwar from your link is counted as coming from you.">
 <meta property="og:image" content="https://dawwarapp.com/assets/dawwar-512.png">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
@@ -22,9 +22,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <script src="/assets/ref.js?v=1" defer></script>
-<script src="/assets/share.js?v=1" defer></script>
+<script src="/assets/share.js?v=2" defer></script>
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/share.css?v=1">
+<link rel="stylesheet" href="/assets/share.css?v=2">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 100 100"><path fill="#4f8cff" d="M26.63 6.93A49 49 0 0 1 73.37 6.93L61.36 27.73A25 25 0 0 0 38.64 27.73Z"/><path fill="#2bb673" d="M75.62 8.23A49 49 0 0 1 98.98 48.70L74.97 48.70A25 25 0 0 0 63.61 29.03Z"/><path fill="#f5a524" d="M98.98 51.30A49 49 0 0 1 75.62 91.77L63.61 70.97A25 25 0 0 0 74.97 51.30Z"/><path fill="#4f8cff" d="M73.37 93.07A49 49 0 0 1 26.63 93.07L38.64 72.27A25 25 0 0 0 61.36 72.27Z"/><path fill="#2bb673" d="M24.38 91.77A49 49 0 0 1 1.02 51.30L25.03 51.30A25 25 0 0 0 36.39 70.97Z"/><path fill="#f5a524" d="M1.02 48.70A49 49 0 0 1 24.38 8.23L36.39 29.03A25 25 0 0 0 25.03 48.70Z"/><circle cx="50" cy="50" r="22.6" fill="#1a1b20"/>
@@ -47,10 +47,11 @@
   <section class="refer__card">
     <svg class="refer__logo" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg>
     <h1>Share Dawwar with your own link</h1>
-    <p class="refer__lead">Type a name that is yours, then share the link you get. Everyone who gets Dawwar from your link is counted as coming from you.</p>
+    <p class="refer__lead">Pick a name that is yours and reserve it, then share the link you get. Everyone who gets Dawwar from your link is counted as coming from you.</p>
     <label class="refer__label" for="name">Your name, in English letters</label>
     <input class="refer__input" id="name" type="text" dir="ltr" lang="en" inputmode="latin" autocomplete="nickname" autocapitalize="none" spellcheck="false" maxlength="60" placeholder="sarah" aria-describedby="hint">
     <p class="refer__hint" id="hint" aria-live="polite"></p>
+    <button class="btn refer__claim" id="claim" type="button" disabled>Reserve this name</button>
     <div class="refer__out" id="out" hidden>
       <div class="refer__link"><code id="link" dir="ltr" lang="en"></code><button class="btn btn--sm" id="copy" type="button">Copy link</button></div>
       <div class="refer__to">
@@ -60,7 +61,7 @@
         <button class="btn btn--ghost btn--sm" id="native" type="button" hidden>Share…</button>
       </div>
     </div>
-    <p class="refer__note">Don't use your phone number or e-mail: the name is part of the link. If your name is a common one, add something of your own, like <bdi dir="ltr">sarah-london</bdi>.</p>
+    <p class="refer__note">The name is reserved for you alone; we keep nothing with it but the time you reserved it. Don't use your phone number or e-mail: the name is part of the link.</p>
   </section>
 </main>
 
@@ -76,6 +77,6 @@
   </nav>
 </footer>
 
-<script type="application/json" id="share-data">{"base": "https://dawwarapp.com/en/", "title": "Dawwar", "msg": "Try Dawwar: convert any file on Windows while you drag it. Free, and it works on your PC with no internet.", "rules": "English letters (a–z), digits and dashes (-), 2 to 40 of them.", "needLatin": "Type the name in English letters, like sarah or omar.", "tooShort": "Too short: at least 2 letters.", "ok": "This is your link. Copy it and share it.", "yourCode": "Your code in the link: {0}", "copy": "Copy link", "copied": "Copied ✓"}</script>
+<script type="application/json" id="share-data">{"base": "https://dawwarapp.com/en/", "api": "https://api.dawwarapp.com", "title": "Dawwar", "msg": "Try Dawwar: convert any file on Windows while you drag it. Free, and it works on your PC with no internet.", "rules": "English letters (a–z), digits and dashes (-), 2 to 40 of them.", "needLatin": "Type the name in English letters, like sarah or omar.", "tooShort": "Too short: at least 2 letters.", "checking": "Checking the name…", "asCode": "(in the link: {0})", "free": "✓ This name is free. Reserve it to make it yours alone.", "taken": "Someone else has this name; try another. If you reserved it yourself on another device, your link still works as it is.", "offline": "Can't connect right now. Try again in a moment.", "slow": "Too many tries. Wait a minute, then try again.", "claim": "Reserve this name", "claiming": "Reserving…", "reserved": "Done! The name is yours. This is your link: copy it and share it.", "yours": "This is the name you reserved, and your link.", "copy": "Copy link", "copied": "Copied ✓"}</script>
 </body>
 </html>

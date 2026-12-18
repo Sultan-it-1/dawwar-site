@@ -2,4 +2,4 @@
 # Copy this folder to the root of a public repository and turn on Pages (Settings > Pages > Deploy from branch: main, / root).
 title: Dawwar · دوّار
 theme: jekyll-theme-primer
-exclude: [README.md]
+exclude: [README.md, worker]
