@@ -61,13 +61,21 @@ function allowedOrigin(request, env) {
 }
 
 function reply(status, body, origin) {
-  const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", Vary: "Origin" };
+  const headers = {
+    "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", Vary: "Origin",
+    "X-Content-Type-Options": "nosniff",
+  };
   if (origin) headers["Access-Control-Allow-Origin"] = origin;
   return new Response(status === 204 ? null : JSON.stringify(body), { status, headers });
 }
 
+/* A name and a kind fit in far less than a kilobyte; anything bigger is not from the site, and is not read. */
 async function readJson(request) {
-  try { return JSON.parse(await request.text()) || {}; } catch { return {}; }
+  if (Number(request.headers.get("Content-Length") || 0) > 1024) return {};
+  try {
+    const text = await request.text();
+    return text.length > 1024 ? {} : JSON.parse(text) || {};
+  } catch { return {}; }
 }
 
 /* Compares digests, so the time taken says nothing about how much of the key was right. */
@@ -117,6 +125,7 @@ export default {
         "Cache-Control": "no-store",
         "X-Robots-Tag": "noindex",
         "Referrer-Policy": "no-referrer",
+        "X-Content-Type-Options": "nosniff",
         "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; " +
           "connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
       } });

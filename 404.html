@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+document.documentElement.classList.add("js");
+/* GitHub Pages shows this page for any address that has no page. It speaks English under /en/, else as the rest of
+   the site does: the saved language choice, then the device's language. Without scripts it stays in Arabic. */
+(function(){var en=false;try{if(/^\/en(\/|$)/.test(location.pathname))en=true;else{var s=localStorage.getItem("dw-lang");
+en=s?s==="en":((navigator.languages&&navigator.languages[0])||navigator.language||"ar").toLowerCase().indexOf("ar")!==0}}catch(e){}
+if(en){var h=document.documentElement;h.lang="en";h.dir="ltr";h.classList.add("en");document.title="Page not found · Dawwar"}})();
+</script>
+<title>الصفحة غير موجودة · دوّار</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0d10">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/dawwar-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<script src="/assets/ref.js?v=1" defer></script>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  html:not(.en) [data-l="en"], html.en [data-l="ar"] { display: none !important; }
+  .lost { display: grid; place-items: center; min-height: calc(100svh - 190px); padding: 56px 24px 72px; text-align: center; }
+  .lost__card {
+    width: min(620px, 100%);
+    padding: 44px 36px 40px;
+    border-radius: 28px;
+    background: linear-gradient(180deg, var(--surface-hi), var(--surface));
+    box-shadow: inset 0 0 0 1px var(--line), 0 40px 80px -40px rgba(0, 0, 0, .7);
+  }
+  .lost__code {
+    display: flex; align-items: center; justify-content: center; gap: .12em;
+    margin: 0 0 22px; direction: ltr;
+    font: 800 clamp(72px, 18vw, 120px)/1 var(--display); letter-spacing: -.02em; color: var(--text);
+  }
+  .lost__code svg { width: .82em; height: .82em; flex: none; animation: lost-spin 14s linear infinite; }
+  @keyframes lost-spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .lost__code svg { animation: none; } }
+  .lost h1 { font-size: clamp(26px, 5vw, 34px); line-height: 1.35; }
+  .lost__lead { margin: 10px auto 30px; max-width: 30em; color: var(--dim); }
+  .lost__go { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  @media (max-width: 620px) {
+    .lost { padding: 32px 16px 48px; }
+    .lost__card { padding: 36px 22px 30px; border-radius: 24px; }
+    .lost__go .btn { flex: 1 1 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 100 100"><path fill="#4f8cff" d="M26.63 6.93A49 49 0 0 1 73.37 6.93L61.36 27.73A25 25 0 0 0 38.64 27.73Z"/><path fill="#2bb673" d="M75.62 8.23A49 49 0 0 1 98.98 48.70L74.97 48.70A25 25 0 0 0 63.61 29.03Z"/><path fill="#f5a524" d="M98.98 51.30A49 49 0 0 1 75.62 91.77L63.61 70.97A25 25 0 0 0 74.97 51.30Z"/><path fill="#4f8cff" d="M73.37 93.07A49 49 0 0 1 26.63 93.07L38.64 72.27A25 25 0 0 0 61.36 72.27Z"/><path fill="#2bb673" d="M24.38 91.77A49 49 0 0 1 1.02 51.30L25.03 51.30A25 25 0 0 0 36.39 70.97Z"/><path fill="#f5a524" d="M1.02 48.70A49 49 0 0 1 24.38 8.23L36.39 29.03A25 25 0 0 0 25.03 48.70Z"/><circle cx="50" cy="50" r="22.6" fill="#1a1b20"/>
+<path d="M42.34 56.43A10 10 0 1 1 58.66 55" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/>
+<path d="M55.9 60.2 63.2 57.6 54.2 52.4Z" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></symbol></svg>
+<a class="skip" href="#main" data-l="ar">انتقل إلى المحتوى</a>
+<a class="skip" href="#main" data-l="en">Skip to content</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="/" aria-label="دوّار" data-l="ar">
+    <svg class="brand__logo" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg>
+    <span>دوّار</span>
+  </a>
+  <a class="brand" href="/en/" aria-label="Dawwar" data-l="en">
+    <svg class="brand__logo" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg>
+    <span>Dawwar</span>
+  </a>
+  <div class="nav__end">
+    <a class="btn btn--sm" href="https://apps.microsoft.com/detail/9mz4pdz6klw6?hl=ar&amp;cid=dawwarapp-ar" rel="noopener" data-l="ar">حمّل دوّار</a>
+    <a class="btn btn--sm" href="https://apps.microsoft.com/detail/9mz4pdz6klw6?hl=en&amp;cid=dawwarapp-en" rel="noopener" data-l="en">Get Dawwar</a>
+  </div>
+</header>
+
+<main id="main" class="lost">
+  <section class="lost__card">
+    <p class="lost__code" aria-hidden="true">4<svg viewBox="0 0 100 100"><use href="#logo"/></svg>4</p>
+    <div data-l="ar">
+      <h1>هذه الصفحة غير موجودة</h1>
+      <p class="lost__lead">ربما تغيّر الرابط، أو فيه خطأ في الكتابة. ارجع إلى الصفحة الرئيسية، أو حمّل دوّار مباشرة.</p>
+      <div class="lost__go">
+        <a class="btn" href="/">الصفحة الرئيسية</a>
+        <a class="btn btn--ghost" href="https://apps.microsoft.com/detail/9mz4pdz6klw6?hl=ar&amp;cid=dawwarapp-ar" rel="noopener">حمّل دوّار من متجر مايكروسوفت</a>
+      </div>
+    </div>
+    <div data-l="en" lang="en">
+      <h1>This page doesn't exist</h1>
+      <p class="lost__lead">The link may have changed, or it may have a typo. Go back to the home page, or get Dawwar straight away.</p>
+      <div class="lost__go">
+        <a class="btn" href="/en/">Home page</a>
+        <a class="btn btn--ghost" href="https://apps.microsoft.com/detail/9mz4pdz6klw6?hl=en&amp;cid=dawwarapp-en" rel="noopener">Get Dawwar from the Microsoft Store</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <a class="brand" href="/" data-l="ar">
+    <svg class="brand__logo" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg>
+    <span>دوّار</span>
+  </a>
+  <a class="brand" href="/en/" data-l="en">
+    <svg class="brand__logo" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg>
+    <span>Dawwar</span>
+  </a>
+  <p data-l="ar">© 2026 Mihwar. جميع الحقوق محفوظة.</p>
+  <p data-l="en">© 2026 Mihwar. All rights reserved.</p>
+  <nav aria-label="الدعم" data-l="ar">
+    <a href="/privacy">سياسة الخصوصية</a>
+    <a href="mailto:support@dawwarapp.com">الدعم: <span dir="ltr" lang="en">support@dawwarapp.com</span></a>
+    <a href="/en/?lang=en" lang="en" hreflang="en">English</a>
+  </nav>
+  <nav aria-label="Support" data-l="en">
+    <a href="/privacy">Privacy policy</a>
+    <a href="mailto:support@dawwarapp.com">Support: <span dir="ltr" lang="en">support@dawwarapp.com</span></a>
+    <a href="/?lang=ar" lang="ar" hreflang="ar">العربية</a>
+  </nav>
+</footer>
+</body>
+</html>

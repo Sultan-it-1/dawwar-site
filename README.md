@@ -65,7 +65,8 @@ The names alone: `npm run names`, or Cloudflare dashboard → Storage & database
 To try it all locally: `npx wrangler dev --var "ALLOWED_ORIGINS:http://127.0.0.1:8765" --var "STATS_KEY:any-key"`,
 and serve the site on port 8765.
 
-Not made by the build: `assets/ref.js`, `assets/share.js`, `assets/share.css`, `share/index.html`,
+Not made by the build: `404.html` (GitHub Pages shows it for any address without a page; English under `/en/`, else
+as the language script decides), `assets/ref.js`, `assets/share.js`, `assets/share.css`, `share/index.html`,
 `en/share/index.html` and `worker/` live only in this repository. `index.html` and `en/index.html` carry two changes
 that must also go into the build source (`docs/site/_src/`), or the next copy from the build drops them:
 

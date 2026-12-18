@@ -7,7 +7,7 @@ name: Deploy name service
 
 on:
   push:
-    branches: [main, ccr-e6a35858-jnwaib]
+    branches: [main]
     paths: ["worker/**", ".github/workflows/deploy-worker.yml"]
   workflow_dispatch:
 
