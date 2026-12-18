@@ -43,8 +43,8 @@ jobs:
           [ "$tok" != "$(printf '%s' "$RAW")" ] && echo "::notice::The saved token had spaces or line breaks; they were removed."
           case "$tok" in *Bearer*) tok=${tok##*Bearer}; echo "::notice::The saved token had more than the token in it; only the part after \"Bearer\" is used.";; esac
           tok=$(printf '%s' "$tok" | tr -d "\"'\\\\")
-          if ! printf '%s' "$tok" | grep -Eq '^[A-Za-z0-9_-]{20,}$'; then
-            echo "::error::The saved CLOUDFLARE_API_TOKEN is not a token ($(printf '%s' "$tok" | wc -c) characters, $(printf '%s' "$tok" | tr -d 'A-Za-z0-9_-' | wc -c) of them not letters, digits, - or _). Copy the token value again from Cloudflare."
+          if ! printf '%s' "$tok" | grep -Eq '^[A-Za-z0-9_-]{30,}$'; then
+            echo "::error::The saved CLOUDFLARE_API_TOKEN is not a token ($(printf '%s' "$tok" | wc -c) characters, $(printf '%s' "$tok" | tr -d 'A-Za-z0-9_-' | wc -c) of them not letters, digits, - or _). A Cloudflare token starts with cfut_ or cfat_ and is about 50 characters: copy it again from Cloudflare."
             exit 1
           fi
           echo "::add-mask::$tok"
