@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 document.documentElement.classList.add("js");
-/* Language: a choice made with the language link wins, then the saved choice, then the device's language. */
-(function(){try{var here="en",k="dw-lang",q=new URLSearchParams(location.search).get("lang");
-if(q==="ar"||q==="en"){localStorage.setItem(k,q);history.replaceState(null,"",location.pathname+location.hash)}
+/* Language: a choice made with the language link wins, then the saved choice, then the device's language.
+   The rest of the address (a referral ?ref=, for one) goes along when the page switches language. */
+(function(){try{var here="en",k="dw-lang",p=new URLSearchParams(location.search),q=p.get("lang");
+if(q==="ar"||q==="en"){localStorage.setItem(k,q);p.delete("lang");p=p.toString();history.replaceState(null,"",location.pathname+(p?"?"+p:"")+location.hash)}
 if(navigator.webdriver||/bot|crawl|spider|facebookexternalhit|whatsapp|preview|lighthouse/i.test(navigator.userAgent))return;
 var d=((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase().indexOf("ar")===0?"ar":"en";
-var want=localStorage.getItem(k)||d;if(want!==here)location.replace("../"+location.hash)}catch(e){}})();
+var want=localStorage.getItem(k)||d;if(want!==here)location.replace("../"+location.search+location.hash)}catch(e){}})();
 </script>
 <title>Dawwar · A file converter for Windows that works on your PC</title>
 <meta name="description" content="Convert any file while you drag it: press Shift during the drag and pick the format on the wheel. Pictures, video, audio, PDF and documents, all on your PC, with no upload and no internet.">
@@ -32,6 +33,7 @@ var want=localStorage.getItem(k)||d;if(want!==here)location.replace("../"+locati
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<script src="/assets/ref.js?v=1" defer></script>
 <link rel="stylesheet" href="../assets/site.css?v=17984a80">
 </head>
 <body>
