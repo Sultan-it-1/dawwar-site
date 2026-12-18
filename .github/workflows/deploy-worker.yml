@@ -25,18 +25,32 @@ jobs:
       run:
         working-directory: worker
     env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       WRANGLER_SEND_METRICS: "false"
     steps:
+      # A secret pasted on a phone often carries a line break or a space, or the whole "Authorization: Bearer …"
+      # line from Cloudflare's test command. Keep only the token, and say what was wrong without printing it.
       - name: Token set?
         id: token
+        env:
+          RAW: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+          if [ -z "$RAW" ]; then
             echo "::warning::No CLOUDFLARE_API_TOKEN secret yet, so nothing is deployed."
             echo "ok=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "ok=true" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          tok=$(printf '%s' "$RAW" | tr -d '[:space:]')
+          [ "$tok" != "$(printf '%s' "$RAW")" ] && echo "::notice::The saved token had spaces or line breaks; they were removed."
+          case "$tok" in *Bearer*) tok=${tok##*Bearer}; echo "::notice::The saved token had more than the token in it; only the part after \"Bearer\" is used.";; esac
+          tok=$(printf '%s' "$tok" | tr -d "\"'\\\\")
+          if ! printf '%s' "$tok" | grep -Eq '^[A-Za-z0-9_-]{20,}$'; then
+            echo "::error::The saved CLOUDFLARE_API_TOKEN is not a token ($(printf '%s' "$tok" | wc -c) characters, $(printf '%s' "$tok" | tr -d 'A-Za-z0-9_-' | wc -c) of them not letters, digits, - or _). Copy the token value again from Cloudflare."
+            exit 1
+          fi
+          echo "::add-mask::$tok"
+          echo "CLOUDFLARE_API_TOKEN=$tok" >> "$GITHUB_ENV"
+          echo "Token: ${#tok} characters."
+          echo "ok=true" >> "$GITHUB_OUTPUT"
         working-directory: .
 
       - uses: actions/checkout@v4
@@ -54,8 +68,15 @@ jobs:
       - name: Account
         if: steps.token.outputs.ok == 'true'
         run: |
-          id=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts | jq -r '.result[0].id // empty')
-          if [ -z "$id" ]; then echo "::error::The token can't see an account: check its Account Resources."; exit 1; fi
+          api() { curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/$1"; }
+          echo "Token check: $(api user/tokens/verify | jq -c '{success, status: .result.status, errors}')"
+          res=$(api accounts)
+          id=$(printf '%s' "$res" | jq -r '.result[0].id // empty')
+          if [ -z "$id" ]; then
+            echo "Cloudflare said: $(printf '%s' "$res" | jq -c '{success, errors}')"
+            echo "::error::The token can't see an account: check that it is the token value, and its Account Resources."
+            exit 1
+          fi
           echo "CLOUDFLARE_ACCOUNT_ID=$id" >> "$GITHUB_ENV"
 
       - name: Deploy
