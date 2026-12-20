@@ -5,8 +5,10 @@ privacy policy that the Microsoft Store links to. GitHub Pages serves this repos
 a branch: `main`, `/`).
 
 The source is the main (private) Dawwar repository: `docs/PRIVACY.md` and `docs/site/`. Change things there first,
-then copy here. `index.html`, `en/index.html` and `assets/` are built there with `node docs/site/_src/build.mjs`, so
-they are not edited by hand in this repository.
+then copy here. `index.html`, `en/index.html` and `assets/logo.svg` are built there with
+`node docs/site/_src/build.mjs` (text in `strings.mjs`, layout in `page.mjs`), from `docs/site/assets/site.css` and
+`site.js`, so they are not edited by hand in this repository. Build from an up-to-date copy of that repository: an
+older copy makes pages without the referral script and the strip to the share page.
 
 ## Referral links
 
@@ -76,16 +78,5 @@ and serve the site on port 8765.
 
 Not made by the build: `404.html` (GitHub Pages shows it for any address without a page; English under `/en/`, else
 as the language script decides), `assets/ref.js`, `assets/share.js`, `assets/share.css`, `assets/promo.css`,
-`share/index.html`, `en/share/index.html` and `worker/` live only in this repository. `index.html` and `en/index.html`
-carry three changes that must also go into the build source (`docs/site/_src/`), or the next copy from the build drops
-them:
-
-1. In the language script in `<head>`, the rest of the address goes along when the page switches language:
-   `p=new URLSearchParams(location.search),q=p.get("lang")`, then
-   `p.delete("lang");p=p.toString();history.replaceState(null,"",location.pathname+(p?"?"+p:"")+location.hash)`, and
-   `location.replace("en/"+location.search+location.hash)` (`"../"` on the English page).
-2. Before the `site.css` link: `<script src="/assets/ref.js?v=1" defer></script>`; after it,
-   `<link rel="stylesheet" href="assets/promo.css?v=1">` (`../assets/` on the English page).
-3. Right after the skip link, the strip that leads to the share page: `<a class="promo" href="/share/">…</a>`
-   (`/en/share/` on the English page). Copy it whole from the page: a dot, a long text, a short text for phones, and
-   "احصل على رابطك" / "Get your link" with an arrow.
+`share/index.html`, `en/share/index.html` and `worker/` live only in this repository. The home pages load
+`assets/ref.js` and `assets/promo.css` and lead to `/share/`; that part of them comes from the build source.
